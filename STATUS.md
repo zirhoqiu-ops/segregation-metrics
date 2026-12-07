@@ -70,7 +70,7 @@ Theorem 2.1 gives the response and exact equality criteria for measures 1–9 un
 
 ## Overleaf sync
 
-The GitHub Actions workflow syncs the approved LaTeX source to the Overleaf project root. It requires repository secrets `OVERLEAF_PROJECT_ID` and `OVERLEAF_GIT_TOKEN`. The local file-update and conflict checks passed. The first authenticated workflow run successfully added the approved source to Overleaf.
+The GitHub Actions workflow syncs `paper/approved-segregation-metrics.tex` to `main.tex` at the Overleaf project root. It requires repository secrets `OVERLEAF_PROJECT_ID` and `OVERLEAF_GIT_TOKEN`. The local file-update and conflict checks passed. The first authenticated workflow run successfully added the approved source to Overleaf.
 
 ## Next steps
 

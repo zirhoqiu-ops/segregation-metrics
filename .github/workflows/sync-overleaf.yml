@@ -50,7 +50,7 @@ jobs:
           git -c credential.helper= clone "https://git@git.overleaf.com/$OVERLEAF_PROJECT_ID" "$project"
           bash .github/scripts/update-overleaf.sh paper/approved-segregation-metrics.tex "$project"
 
-          git -C "$project" add -- approved-segregation-metrics.tex github-manuscript.sha256
+          git -C "$project" add -- main.tex github-manuscript.sha256
           if git -C "$project" diff --cached --quiet; then
             echo "Overleaf is already current."
             exit 0

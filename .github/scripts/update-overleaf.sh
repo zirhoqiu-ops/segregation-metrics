@@ -2,7 +2,7 @@
 set -euo pipefail
 source_file=$1
 project=$2
-target="$project/approved-segregation-metrics.tex"
+target="$project/main.tex"
 state="$project/github-manuscript.sha256"
 
 checksum() {
