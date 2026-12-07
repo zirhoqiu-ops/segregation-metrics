@@ -547,6 +547,142 @@ Subtracting the optimal context-based error from this baseline gives
 \eqref{eq:eta}.
 \end{proof}
 
+\subsection{Quantitative effects of missing context labels}
+\label{sec:erasure}
+
+Theorem~\ref{thm:resolution} gives the direction of change under
+coarsening. To quantify the change, suppose a context label is retained
+with probability \(\rho\in[0,1]\), independently of the person and
+their context. With probability \(1-\rho\) the report is a single
+missing-label symbol, distinct from all observed contexts. This is
+the standard erasure channel~\cite{polyanskiywu}. Denote dissimilarity
+and Gini after erasure by \(D_\rho\) and \(\mathrm{Gini}_\rho\).
+A subsequent reporting rule may randomize that output, including
+the missing-label symbol.
+
+\begin{theorem}[Sharp bounds and ranking reversals under erasure]
+\label{thm:erasure}
+On either layer,
+\begin{align}
+ D_\rho&=\rho D,\label{eq:erasure-d}\\
+ \mathrm{Gini}_\rho&=\rho^2\mathrm{Gini}+2\rho(1-\rho)D.
+ \label{eq:erasure-gini}
+\end{align}
+Both right-hand sides are upper bounds if any group-independent
+reporting rule follows erasure. For erasure alone, the sharp bounds at fixed \(D=d\)
+are
+\begin{equation}\label{eq:erasure-envelope}
+ \rho(2-\rho)d\le\mathrm{Gini}_\rho\le 2\rho d-\rho^2d^2 .
+\end{equation}
+For each rational \(d\in[0,1]\), finite tract populations and person
+graphs attain both endpoints. For every \(0<\rho<1\), two finite
+tract populations, and likewise two finite person graphs, can be
+ranked in opposite orders by original and erased Gini.
+\end{theorem}
+\begin{proof}
+The group distributions on the retained labels are \(\rho f_i\)
+and \(\rho g_i\). Each distribution assigns mass \(1-\rho\) to the
+missing label. The latter contributes zero to dissimilarity, giving
+\eqref{eq:erasure-d}.
+
+For Gini, use the ordered-pair representation from
+Proposition~\ref{prop:gini}. Pairs of retained labels contribute
+\(\rho^2\mathrm{Gini}\), since both coordinates carry a factor
+\(\rho\). A pair with one missing label and one observed label
+\(i\) contributes \(\rho(1-\rho)|f_i-g_i|/2\) to the
+half-sum. There are two orders for these pairs, giving total
+contribution \(2\rho(1-\rho)D\). The pair with two missing
+labels has equal mass under the two ordered-pair distributions.
+This proves \eqref{eq:erasure-gini}. For subsequent randomized reporting, first split every label among its
+possible outputs with the prescribed probabilities. Each piece has the
+original composition. Splitting preserves \(D\) by homogeneity of the
+absolute difference and preserves Gini by the product of the two
+splitting probabilities in the ordered-pair formula. Pooling pieces
+with the same output then contracts each score by the triangle
+inequality, on individual blocks for \(D\) and their Cartesian products
+for Gini.
+
+Substituting the bounds from Proposition~\ref{prop:gini} into
+\eqref{eq:erasure-gini} gives \eqref{eq:erasure-envelope}. At fixed
+\(D=d\), the two constructions in that proposition attain the
+endpoints before and after erasure. Tract-clique recovery transfers
+the constructions to the person graph.
+
+For the ranking reversal, take as the first population the
+upper-endpoint construction at \(D=1/2\), with original Gini \(3/4\).
+Take as the second population the lower-endpoint construction at
+dissimilarity \(d'\), with original Gini \(d'\). In the erased data,
+the second population has larger Gini precisely when
+\[
+ d' > \frac{1-\rho/4}{2-\rho}.
+\]
+Indeed, the first population has erased Gini
+\(\rho(1-\rho/4)\), and the second has erased Gini
+\(\rho(2-\rho)d'\). For \(0<\rho<1\) the threshold is strictly
+less than \(3/4\). Any rational \(d'\) between the threshold and
+\(3/4\) gives the reversal and permits finite counts. In particular,
+for \(\rho=k/(k+r)\) with positive integers \(k,r\), one can take
+\(d'=(3k+5r)/(4(k+2r))\).
+\end{proof}
+
+The difference between the two scores satisfies
+\[
+ \mathrm{Gini}_\rho-D_\rho
+ =\rho^2(\mathrm{Gini}-D)+\rho(1-\rho)D .
+\]
+Even if the two scores agree before reporting, strictly positive
+dissimilarity and partial label loss make erased Gini strictly larger
+than erased dissimilarity. More generally, \eqref{eq:erasure-gini}
+shows that missing labels change the relative influence of original
+Gini and dissimilarity on the reported ranking.
+
+\begin{theorem}[Sharp bounds with a common reporting component]
+\label{thm:common-reporting}
+Let \(P_{ij}\) be a group-independent reporting matrix, and set
+\(\alpha=\sum_j\min_i P_{ij}\). If \(D'\) and \(\mathrm{Gini}'\)
+are the output scores, then
+\begin{align*}
+ D' &\le (1-\alpha)D,\\
+ \mathrm{Gini}' &\le (1-\alpha)^2\mathrm{Gini}
+                  +2\alpha(1-\alpha)D
+                  \le 2(1-\alpha)D-(1-\alpha)^2D^2 .
+\end{align*}
+At any fixed \(\alpha\in[0,1]\) and rational input \(D\), the first
+and last upper bounds can be attained simultaneously on either layer.
+\end{theorem}
+\begin{proof}
+Write \(c_j=\min_i P_{ij}\), so all rows share a component of
+mass \(\alpha\). For \(0<\alpha<1\), factor the channel as
+erasure with retention \(1-\alpha\), followed by a new reporting
+rule. Given a retained \(i\), output \(j\) with probability
+\((P_{ij}-c_j)/(1-\alpha)\); given a missing label, output \(j\)
+with probability \(c_j/\alpha\). The two contributions sum to
+\(P_{ij}\) in every cell. Theorem~\ref{thm:erasure} now gives
+the first two inequalities, and Proposition~\ref{prop:gini}
+gives the last. If \(\alpha=0\), use reporting contraction
+directly. If \(\alpha=1\), all rows are identical and both
+scores vanish.
+
+To attain both bounds, use the upper-endpoint input construction
+from Proposition~\ref{prop:gini} and the erasure channel itself,
+with retention \(1-\alpha\). There the missing symbol has common
+mass \(\alpha\), and every retained symbol is absent from at least
+one input row. When the input construction has only one occupied
+context, include a zero-mass context in the channel alphabet with
+its own retained label. This leaves the scores unchanged and
+ensures the common mass is still \(\alpha\).
+\end{proof}
+
+\paragraph{Lean verification.}
+The file \emph{ReportingNoise.lean} formalizes finite group
+distributions using integer masses with a common denominator. It
+checks the exact identities, weighted splitting and contraction under
+arbitrary rational reporting after erasure, the sharp envelope and its
+parametric witnesses, the pointwise common-component factorization, and
+the strict ranking reversal for every rational \(0<\rho<1\).
+The argument for arbitrary real \(\rho\) and the identification of
+tract-clique realizations are given in the manuscript.
+
 \section{Concentration and centralization}\label{sec:geography}
 
 Let \(a_i\) be the land area of tract \(i\). Measures 10--15 use the
@@ -952,7 +1088,7 @@ interaction first increases and then decreases. Its complement,
 isolation, first decreases and then increases.
 \end{proof}
 
-\begin{thebibliography}{5}
+\begin{thebibliography}{6}
 \bibitem{md}
 D. S. Massey and N. A. Denton.
 The dimensions of residential segregation.
@@ -981,5 +1117,9 @@ G. L. Gilardoni.
 Corrigendum to the note on the minimum \(f\)-divergence for given total variation.
 \emph{Comptes Rendus Math\'ematique}, 348(5--6):299, 2010.
 \href{https://doi.org/10.1016/j.crma.2010.02.006}{doi:10.1016/j.crma.2010.02.006}.
+\bibitem{polyanskiywu}
+Y. Polyanskiy and Y. Wu.
+Strong data-processing inequalities for channels and Bayesian networks.
+\href{https://arxiv.org/abs/1508.06025}{arXiv:1508.06025}, 2015.
 \end{thebibliography}
 \end{document}

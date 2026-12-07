@@ -53,23 +53,24 @@ The [approved report](paper/approved-segregation-metrics.pdf) presents shared no
 
 ## Reproduction and verification scope
 
-Build the approved PDF from the repository root with `tectonic paper/approved-segregation-metrics.tex` (add `-C` for a cached offline build). The current report has 20 numbered measures on fourteen pages.
+Build the approved PDF from the repository root with `tectonic paper/approved-segregation-metrics.tex` (add `-C` for a cached offline build). The current report has 20 numbered measures on sixteen pages.
 
-The Lean 4.19.0 checks cover the finite-mass dissimilarity and Gini results and the witnesses described in Section 2.1. The log records their prior successful runs. To reproduce with Lean 4.19.0 on PATH, run from the repository root:
+Lean 4.19.0 checks the finite-mass dissimilarity and Gini results and the rational reporting results in Section 2.3. The latter include exact erasure identities, sharp bounds, arbitrary rational postprocessing, and a parametric ranking reversal. To reproduce from the repository root:
 
 ```sh
-mkdir -p /tmp/seg-gini-check
-lean -o /tmp/seg-gini-check/Dissimilarity.olean theory/Dissimilarity.lean
-LEAN_PATH=/tmp/seg-gini-check lean theory/Gini.lean
+check_dir=$(mktemp -d)
+lean -o "$check_dir/Dissimilarity.olean" theory/Dissimilarity.lean
+LEAN_PATH="$check_dir" lean -o "$check_dir/Gini.olean" theory/Gini.lean
+LEAN_PATH="$check_dir" lean -DwarningAsError=true theory/ReportingNoise.lean
 ```
 
 ## Main theorems and metric propositions
 
-Theorem 2.1 gives the response and exact equality criteria for measures 1–9 under group-independent reporting of contexts. Theorem 4.1 gives the response of measures 16–20 to scaling cross-group proximity, including the graph ACL sign and reporting-domain criterion. Additional properties are in Sections 2.2, 3, and 4.2. All 20 measures are covered by proved results in the approved report. ACE and RCE share the ordered-rank proposition. The new proofs are written in the report. The existing Lean checks cover the previously documented dissimilarity and Gini results.
+Theorem 2.1 gives the response and exact equality criteria for measures 1–9 under group-independent reporting of contexts. Theorem 4.1 gives the response of measures 16–20 to scaling cross-group proximity, including the graph ACL sign and reporting-domain criterion. Theorems 2.2 and 2.3 give the sharp quantitative reporting bounds, ranking reversals, and the common-component factorization. Additional properties are in Sections 2.2, 3, and 4.2. All 20 measures are covered by proved results in the approved report. ACE and RCE share the ordered-rank proposition. The Lean scope is the finite-mass development described above. The general real-valued extension and tract-clique realization for the new reporting results are proved in the manuscript.
 
 ## Overleaf sync
 
-The GitHub Actions workflow syncs the approved LaTeX source to the Overleaf project root. It requires repository secrets `OVERLEAF_PROJECT_ID` and `OVERLEAF_GIT_TOKEN`. The local file-update and conflict checks passed. Live sync is pending credentials and an authenticated run.
+The GitHub Actions workflow syncs the approved LaTeX source to the Overleaf project root. It requires repository secrets `OVERLEAF_PROJECT_ID` and `OVERLEAF_GIT_TOKEN`. The local file-update and conflict checks passed. The first authenticated workflow run successfully added the approved source to Overleaf.
 
 ## Next steps
 
