@@ -1,0 +1,61 @@
+name: Sync approved LaTeX to Overleaf
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - paper/approved-segregation-metrics.tex
+      - .github/scripts/update-overleaf.sh
+      - .github/workflows/sync-overleaf.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: overleaf-manuscript
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Update the Overleaf manuscript
+        shell: bash
+        env:
+          OVERLEAF_PROJECT_ID: '${{ secrets.OVERLEAF_PROJECT_ID }}'
+          OVERLEAF_GIT_TOKEN: '${{ secrets.OVERLEAF_GIT_TOKEN }}'
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          if [[ ! "$OVERLEAF_PROJECT_ID" =~ ^[[:xdigit:]]{24}$ || -z "$OVERLEAF_GIT_TOKEN" ]]; then
+            echo "::error::Set the OVERLEAF_PROJECT_ID and OVERLEAF_GIT_TOKEN repository secrets."
+            exit 1
+          fi
+
+          temp=$(mktemp -d)
+          trap 'rm -rf -- "$temp"' EXIT
+          export GIT_ASKPASS="$temp/askpass"
+          cat > "$GIT_ASKPASS" <<'ASKPASS'
+          #!/bin/sh
+          printf '%s\n' "$OVERLEAF_GIT_TOKEN"
+          ASKPASS
+          chmod 700 "$GIT_ASKPASS"
+
+          project="$temp/project"
+          git -c credential.helper= clone "https://git@git.overleaf.com/$OVERLEAF_PROJECT_ID" "$project"
+          bash .github/scripts/update-overleaf.sh paper/approved-segregation-metrics.tex "$project"
+
+          git -C "$project" add -- approved-segregation-metrics.tex github-manuscript.sha256
+          if git -C "$project" diff --cached --quiet; then
+            echo "Overleaf is already current."
+            exit 0
+          fi
+          revision=$(git rev-parse --short HEAD)
+          git -C "$project" -c user.name='GitHub Actions' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Sync approved manuscript from GitHub $revision"
+          branch=$(git -C "$project" symbolic-ref --short HEAD)
+          git -C "$project" -c credential.helper= push origin "HEAD:refs/heads/$branch"

@@ -67,6 +67,10 @@ LEAN_PATH=/tmp/seg-gini-check lean theory/Gini.lean
 
 Theorem 2.1 gives the response and exact equality criteria for measures 1–9 under group-independent reporting of contexts. Theorem 4.1 gives the response of measures 16–20 to scaling cross-group proximity, including the graph ACL sign and reporting-domain criterion. Additional properties are in Sections 2.2, 3, and 4.2. All 20 measures are covered by proved results in the approved report. ACE and RCE share the ordered-rank proposition. The new proofs are written in the report. The existing Lean checks cover the previously documented dissimilarity and Gini results.
 
+## Overleaf sync
+
+The GitHub Actions workflow syncs the approved LaTeX source to the Overleaf project root. It requires repository secrets `OVERLEAF_PROJECT_ID` and `OVERLEAF_GIT_TOKEN`. The local file-update and conflict checks passed. Live sync is pending credentials and an authenticated run.
+
 ## Next steps
 
 Resume with the broader literature inventory. For each additional widely used measure, record its source, what it measures, its inputs, and whether a graph version already exists before proposing an extension. The project has no selected empirical dataset, metric implementation in `src/`, regression suite, or saved empirical results yet. The small-graph checks recorded in the log concern definitions.
