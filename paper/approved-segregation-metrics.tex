@@ -1,0 +1,985 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\rule{0.6em}{0.6em}\par\medskip}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\md}{MD}
+\title{Residential and Graph-Based Segregation Measures}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop paired geographic and person-graph versions of the segregation
+measures in Table~1 of Massey and Denton~\cite{md}. Two results organize
+the comparison. A reporting rule that coarsens contexts contracts the
+evenness and ordinary exposure measures, with different equality
+conditions across indices. A controlled change in cross-group proximity
+gives distinct responses across the clustering and distance-decay
+measures, including a sign criterion for the response of absolute
+clustering. Concentration and centralization use geographic attributes
+of the study area.
+\end{abstract}
+
+\section{Preliminaries}\label{sec:prelim}
+
+\paragraph{Population and geographic units.}
+Let \(V=X\sqcup Y\) be a finite population partitioned into two nonempty groups.
+For \(S\in\{X,Y,V\}\), let \(n_S=|S|\), and write \(n=n_V\) and \(p=n_X/n\).
+The geographic layer partitions \(V\) into the resident sets \(V_i\) of tracts
+\(i\in\mathcal R\). Write \(n_{iS}=|V_i\cap S|\) and \(t_i=n_{iV}\).
+Tracts without residents may occur in \(\mathcal R\).
+The person graph \(G=(V,E)\) is simple and undirected. Let \(N[u]\) be the
+closed neighborhood of \(u\), so \(|N[u]|=1+\deg(u)\).
+When geographic and graph scores are reported together, \(V\), the group
+labels, and the observation period are matched. Report the geographic score when
+available if the person-graph score is undefined, and state the reason.
+For applications involving only the focal group (DEL, ACO, PCC, ACE, ACL,
+and distance-decay isolation), \(Y\) may be empty when the other stated
+conditions hold.
+
+\paragraph{Assignment to contexts.}
+A context \(i\) is a tract on the geographic layer and a closed neighborhood
+indexed by its center on the graph layer. In the formulas below,
+\(\mathcal C\) denotes the context index set for the layer under consideration.
+For \(u\in V\), let \(K_{ui}\) be the probability of assigning \(u\) to \(i\).
+On the geographic layer, \(\mathcal C=\mathcal R\) and
+\(K_{ui}=\ind\{u\in V_i\}\). On the graph layer, \(\mathcal C=V\) and
+\begin{equation}\label{eq:assignment}
+ K_{ui}=\frac{\ind\{i\in N[u]\}}{|N[u]|}.
+\end{equation}
+Each row sums to one. In particular, a graph vertex divides one unit of
+mass among the neighborhoods containing it, including its own. Write
+\begin{equation}\label{eq:masses}
+ m_{iS}=\sum_{u\in S}K_{ui},\qquad
+ f_i=\frac{m_{iX}}{n_X},\qquad g_i=\frac{m_{iY}}{n_Y},\qquad
+ w_i=\frac{m_{iV}}{n},\qquad q_i=\frac{m_{iX}}{m_{iV}} .
+\end{equation}
+Here \(f_i\) and \(g_i\) are the conditional context probabilities given the
+person's group. For a uniform person, \(w_i\) is the context probability and
+\(q_i\) is the conditional probability of group \(X\) given context \(i\).
+We omit zero-mass contexts from sums involving \(q_i\). Equation~\eqref{eq:masses}
+gives \(w_iq_i=pf_i\), \(w_i(1-q_i)=(1-p)g_i\), and
+\(\sum_i w_iq_i=p\). Geographic masses satisfy \(m_{iS}=n_{iS}\).
+These conventions specify both versions of measures 1--9.
+
+\section{Evenness and exposure}\label{sec:context}
+
+The references to \md{} below give equation numbers in
+Massey and Denton~\cite{md}. Each numbered measure in this section is evaluated
+with the assignment for its layer in Section~\ref{sec:prelim}.
+
+\paragraph{1. Dissimilarity (\md, eq.~1).}
+Dissimilarity is the total variation distance between the two group
+distributions over contexts.
+\begin{equation}\label{eq:d}
+ D=\TV(f,g)=\frac12\sum_{i\in\mathcal C}|f_i-g_i|.
+\end{equation}
+
+\paragraph{2. Gini (\md, eq.~2).}
+The Gini index is the expected absolute difference in group composition
+between two independent contexts drawn from \(w\), divided by the expected
+gap under complete segregation:
+\begin{equation}\label{eq:gini}
+ \mathrm{Gini}=\frac{\sum_{i,j\in\mathcal C} w_iw_j|q_i-q_j|}
+ {2p(1-p)}.
+\end{equation}
+
+\paragraph{3. Theil's entropy index (\md, eqs.~3--5).}
+Let \(h(s)=-s\log_2 s-(1-s)\log_2(1-s)\), with \(0\log_2 0=0\).
+The index measures the fraction of group-label entropy explained by the context:
+\begin{equation}\label{eq:entropy}
+ H=1-\frac{\sum_{i\in\mathcal C} w_i h(q_i)}{h(p)}.
+\end{equation}
+By Jensen's inequality and nonnegativity of \(h\), \(0\le H\le1\).
+Strict concavity gives \(H=0\) exactly when \(q_i=p\) on the support of
+\(w\). Since \(h\) vanishes only at \(0,1\), \(H=1\) exactly when every
+positive-mass context is group-pure.
+
+\paragraph{4--6. Atkinson indices (\md, eq.~6).}
+For \(0<b<1\), define the overlap and the index with focal group \(X\) by
+\begin{equation}\label{eq:atkinson}
+ R_b(X,Y)=\sum_{i\in\mathcal C} f_i^b g_i^{1-b},\qquad
+ A_b(X,Y)=1-R_b(X,Y)^{1/(1-b)}.
+\end{equation}
+The three entries are \(b=0.5\) (measure 4), \(b=0.1\) (measure 5), and
+\(b=0.9\) (measure 6). For \(b=0.5\) the overlap is the sum of geometric
+means and the index is symmetric. For \(b=0.1\), a context with
+\(g_i>0\) contributes \(g_i(f_i/g_i)^{0.1}\). The
+marginal contribution per unit increase in the ratio is largest at small
+positive ratios, for fixed \(g_i\). The \(b=0.9\) index has the corresponding
+emphasis on overrepresentation of \(X\), as is seen by reversing the groups:
+\begin{equation}\label{eq:atkinson-reversal}
+ A_{0.9}(X,Y)=1-\bigl(1-A_{0.1}(Y,X)\bigr)^9 .
+\end{equation}
+Thus these two directional scores induce the same ranking after label
+reversal. H\"older's inequality gives \(R_b\le 1\), with equality precisely
+when \(f=g\). The overlap is zero precisely when their supports are disjoint.
+
+\paragraph{7--8. Interaction and isolation (\md, eqs.~7--8).}
+Select a uniform member of \(X\) and assign them to a context according to \(K\). Conditional on this context, draw a second person
+from the conditional distribution induced by a uniform person and the same
+assignment. The second draw can return the first person. The probabilities
+of drawing \(Y\) and \(X\) are, respectively,
+\begin{equation}\label{eq:exposure}
+ I_{X\to Y}=\sum_{i\in\mathcal C} f_i(1-q_i),\qquad
+ I_{X\to X}=\sum_{i\in\mathcal C} f_iq_i .
+\end{equation}
+Both groups together exhaust the population, so
+\(I_{X\to Y}+I_{X\to X}=1\).
+
+\paragraph{9. Correlation ratio (\md, eq.~9).}
+Normalize isolation by subtracting its population baseline and dividing
+by the largest possible excess:
+\begin{equation}\label{eq:eta}
+ \eta^2=\frac{I_{X\to X}-p}{1-p}
+       =\frac{\sum_{i\in\mathcal C}w_i(q_i-p)^2}{p(1-p)}.
+\end{equation}
+The second equality follows from \(I_{X\to X}=\sum_i w_i q_i^2/p\)
+and \(\sum_iw_iq_i=p\). The law of total variance for the group indicator
+gives the range \([0,1]\). The score is zero exactly when \(q_i=p\) on the
+support of \(w\), and one exactly when the conditional variance vanishes in
+every positive-mass context.
+
+\subsection{Changing the resolution of contexts}\label{sec:resolution}
+
+After assigning people to contexts, let a reporting rule assign each
+context \(i\) to a reported context \(j\) with probability depending
+only on \(i\). Deterministic pooling is the special case in which
+each original context has a unique report. All scores after reporting
+are computed from the resulting group masses with the same population
+share \(p\). This operation leaves the original person-to-context
+assignment fixed.
+
+\begin{theorem}[Resolution of contexts]\label{thm:resolution}
+Under a reporting rule, dissimilarity, Gini, Theil's entropy index,
+all three Atkinson scores, isolation, and the correlation ratio
+weakly decrease. Interaction weakly increases.
+
+Gini, Theil, Atkinson, isolation, the correlation ratio, and interaction
+are unchanged exactly when all positive-mass original contexts that
+can produce a given report have the same group composition.
+Dissimilarity is unchanged exactly when, for each positive-mass report,
+the original compositions that can produce it all lie weakly on
+one side of \(p\).
+\end{theorem}
+\begin{proof}
+Select a uniform person, let \(Q\) be the \(X\) share of their
+original context, and let \(J\) be its report. Since the reporting
+rule is independent of group given the original context, the
+reported \(X\) share is \(Q'=\operatorname{E}[Q\mid J]\).
+For any convex loss \(\phi\), conditional Jensen gives
+\(\operatorname{E}[\phi(Q')]\le\operatorname{E}[\phi(Q)]\).
+For a strictly convex loss, equality holds exactly when \(Q\) is
+constant conditional on each positive-mass report.
+
+For dissimilarity use \(\phi(q)=|q-p|\), since
+\(D=\operatorname{E}[|Q-p|]/(2p(1-p))\). Equality in the absolute
+value inequality gives the one-sided condition.
+For Theil use \(\phi(q)=-h(q)\). For Atkinson use
+\(\phi(q)=-q^b(1-q)^{1-b}\), which is strictly convex on \([0,1]\)
+for \(0<b<1\). Indeed, the second derivative of
+\(q^b(1-q)^{1-b}\) is
+\(-b(1-b)q^{b-2}(1-q)^{-1-b}\) on \((0,1)\), and the function is
+continuous at the endpoints. By \eqref{eq:masses},
+\(R_b=\operatorname{E}[Q^b(1-Q)^{1-b}]/(p^b(1-p)^{1-b})\),
+and \(A_b\) decreases as \(R_b\) increases. For isolation and the
+correlation ratio use \(\phi(q)=q^2\), and use the complement
+identity for interaction.
+
+For Gini, take two independent draws with original compositions
+\(Q_1,Q_2\) and reports \(J_1,J_2\). Conditional Jensen for
+\(|Q_1-Q_2|\) given \((J_1,J_2)\) proves the inequality.
+If some positive-mass report admits two distinct compositions,
+then, conditional on both draws giving that report, \(Q_1-Q_2\)
+takes both signs with positive probability. Jensen is strict on
+this event. If every report determines its original composition,
+the absolute gap is preserved.
+\end{proof}
+
+For example, take three tracts with population weights
+\(1/4,1/4,1/2\) and \(X\) shares \(0.9,0.7,0.2\), respectively.
+Here \(p=1/2\). Pooling the first two tracts preserves \(D=0.6\),
+but strictly changes every other score in Theorem~\ref{thm:resolution}.
+Thus agreement in dissimilarity across two resolutions can coexist
+with a strict loss of information about group membership. Reporting
+several copies of a context with identical composition preserves
+all nine scores, as in the tract-clique construction below.
+
+\subsection{Additional properties of the context measures}
+
+\begin{proposition}\label{prop:cliques}
+If \(G\) is the disjoint union of cliques on the nonempty resident sets
+\(V_i\), then each of measures 1--9 equals its geographic counterpart.
+\end{proposition}
+\begin{proof}
+For each tract \(i\) with \(t_i>0\), every center in its clique receives
+\(n_{iS}/t_i\) mass from \(S\). Thus each center has the tract's
+composition and \(1/t_i\) of its geographic \(f_i\), \(g_i\), and \(w_i\).
+Summing over the \(t_i\) centers recovers each tract's term in
+\eqref{eq:d} and \eqref{eq:entropy}--\eqref{eq:eta}; in
+\eqref{eq:atkinson} the powers sum to one. In \eqref{eq:gini}, the
+\(t_it_j\) pairs of centers from tracts \(i,j\) recover the weight and
+composition gap of the corresponding tract pair.
+\end{proof}
+
+\begin{proposition}\label{prop:d}
+Dissimilarity is symmetric in \(X,Y\) and satisfies \(0\le D\le1\).
+It is zero exactly when \(f=g\), and one exactly when the two distributions
+have disjoint supports. Pooling any partition of contexts after assigning
+their masses cannot increase \(D\).
+\end{proposition}
+\begin{proof}
+The identity \(|f_i-g_i|=f_i+g_i-2\min(f_i,g_i)\) gives
+\(D=1-\sum_i\min(f_i,g_i)\), proving the range and the characterization
+of \(D=1\). Symmetry and the characterization of \(D=0\) follow from
+\eqref{eq:d}. For a block \(B\) of a partition of \(\mathcal C\), its
+pooled contribution is \(\tfrac12|\sum_{i\in B}(f_i-g_i)|\).
+The triangle inequality bounds this by the sum of the original contributions
+from \(B\).
+\end{proof}
+
+The sum of the positive gaps \(f_i-g_i\) equals \(D\), since all signed
+gaps sum to zero. Hence \(D=\max_{B\subseteq\mathcal C}|f(B)-g(B)|\),
+where \(f(B)\) and \(g(B)\) are the corresponding sums over \(B\).
+On the graph layer, \(D=1\) holds exactly when there is no cross-group
+edge: mixed closed neighborhoods exist exactly when such an edge exists.
+A graph edit can change the assignment itself. For example, take the
+edges \(1\!-\!2\) and \(3\!-\!4\) with labels \(X,Y,X,Y\).
+Initially \(f=g\). Adding \(2\!-\!3\) gives, in vertex order,
+\(f=(3,5,2,2)/12\) and \(g=(2,2,5,3)/12\), so \(D\) increases to \(1/3\).
+
+\begin{proposition}\label{prop:gini}
+On either layer,
+\[
+ D\le \mathrm{Gini}\le 1-(1-D)^2.
+\]
+For each rational \(d\in[0,1]\), each bound is attained at \(D=d\) by a
+finite residential instance and by a finite person graph.
+\end{proposition}
+\begin{proof}
+The identities following \eqref{eq:masses} imply
+\(w_iw_j(q_i-q_j)=p(1-p)(f_i g_j-g_i f_j)\).
+Thus \(\mathrm{Gini}=\TV(f\otimes g,g\otimes f)\), where the two
+distributions are on ordered pairs of contexts. Summing over the second
+coordinate and applying the triangle inequality gives
+\(\mathrm{Gini}\ge\TV(f,g)=D\). For the upper bound put
+\(r_i=\min(f_i,g_i)\). Since both pair probabilities are at least
+\(r_ir_j\), the overlap identity from the proof of Proposition~\ref{prop:d} gives
+\[
+ 1-\mathrm{Gini}\ge\sum_{i,j}r_ir_j=(1-D)^2.
+\]
+
+For the lower bound, use two equal-size tracts with \(X\) fractions
+\((1+d)/2\) and \((1-d)/2\). Then \(p=1/2\), \(D=d\), and the Gini
+numerator is \(d/2\), yielding equality. For the upper bound, place a
+fraction \(1-d\) of each group in one balanced tract and the rest in
+two pure tracts, with equal group sizes. Omit empty tracts. The overlap
+of \(f,g\) is \(1-d\). For the ordered-pair distributions, common mass is
+supported only on pairs from the balanced tract, giving overlap
+\((1-d)^2\). Rational \(d\) permits integral tract counts in both
+constructions. Proposition~\ref{prop:cliques} gives the graph witnesses.
+\end{proof}
+
+The bounds imply that Gini and dissimilarity have the same zero and one
+cases. Their difference is at most \(D(1-D)\le 1/4\). At \(D=1/2\),
+the lower bound is attained by two four-person cliques of compositions
+\(3X:1Y\) and \(1X:3Y\). A mixed edge and one isolated vertex of each
+group attain the upper bound.
+
+\paragraph{Formal verification.}
+The Lean 4.19.0 files \emph{Dissimilarity.lean}
+and \emph{Gini.lean} check the finite-mass dissimilarity
+results, the dissimilarity clique calculation and four-vertex example,
+the finite-mass Gini inequalities, and both Gini witnesses at \(D=1/2\).
+The proofs above also cover the joint recovery result and the general
+sharpness constructions.
+
+\begin{proposition}[Theil's entropy index versus dissimilarity]\label{prop:theil}
+On either layer, \(H\le D\), with equality exactly when
+\(q_i\in\{0,p,1\}\) for every positive-mass context. If \(p=1/2\), then
+\[
+ 1-h\bigl((1+D)/2\bigr)\le H\le D.
+\]
+Equality in the lower bound holds exactly when \(|2q_i-1|\) is constant
+over the positive-mass contexts. On both layers, the upper bound is
+attained at every rational \(D\in[0,1]\) for any rational \(p\in(0,1)\).
+The lower bound is attained at every rational \(D\in[0,1]\) when \(p=1/2\).
+\end{proposition}
+\begin{proof}
+For each positive-mass context set
+\(r_i=\min\{q_i/p,(1-q_i)/(1-p)\}\).
+If \(q_i\le p\), then \(q_i=r_i p\). If \(q_i\ge p\), then
+\(q_i=r_i p+1-r_i\). In each case, concavity of \(h\) and
+\(h(0)=h(1)=0\) give \(h(q_i)\ge r_i h(p)\), with equality precisely
+when \(q_i\in\{0,p,1\}\). Since \(w_i r_i=\min(f_i,g_i)\),
+\[
+ 1-H\ge \sum_i w_i r_i=\sum_i\min(f_i,g_i)=1-D.
+\]
+
+If \(p=1/2\), the identities following \eqref{eq:masses} give
+\(D=\sum_i w_i|2q_i-1|\). Symmetry of \(h\) and Jensen's inequality yield
+\[
+ 1-H=\sum_i w_i h\bigl((1+|2q_i-1|)/2\bigr)
+       \le h\bigl((1+D)/2\bigr).
+\]
+Strict concavity gives the lower-bound equality condition.
+
+Fix a rational \(d\in[0,1]\). For the upper bound, place a fraction
+\(1-d\) of each group in a shared tract and the remainder in two pure
+tracts. The shared tract, if occupied, has composition \(p\), and the
+group distributions have overlap \(1-d\). For the lower bound, take
+two equal-size tracts with \(X\) shares \((1+d)/2\) and \((1-d)/2\).
+Then \(|2q_i-1|=d\) in both tracts. Omit empty tracts. Rational inputs
+permit integral counts, and Proposition~\ref{prop:cliques} gives the
+corresponding graph instances.
+\end{proof}
+
+At \(p=D=1/2\), the two equality constructions give \(H=1-h(3/4)\)
+and \(H=1/2\). The same aggregate gap between the group distributions
+can therefore explain about \(19\%\) or \(50\%\) of the group-label entropy.
+
+The quantity \(h(p)H\) is the weighted Jensen--Shannon divergence of
+\(f\) and \(g\). The upper bound follows also from the two-component
+case of Melbourne~\cite[Theorem~6]{melbourne2020}. The balanced lower
+bound is Sason's Jensen--Shannon bound~\cite[Proposition~3]{sason2015}.
+
+\begin{proposition}[Symmetric Atkinson index]\label{prop:atkinson-symmetric}
+On either layer,
+\[
+ D^2\le A_{0.5}\le \mathrm{Gini}\le 2D-D^2.
+\]
+The lower bound \(A_{0.5}=D^2\) holds exactly when
+\(\lvert\sqrt{f_i}-\sqrt{g_i}\rvert/(\sqrt{f_i}+\sqrt{g_i})\) is constant
+over positive-mass contexts. The equality \(A_{0.5}=\mathrm{Gini}\)
+holds exactly when \(f_i/g_i\) is constant on the common support,
+with equality also when the common support is empty.
+The upper bound \(A_{0.5}=2D-D^2\) holds exactly when \(f_i=g_i\)
+on the common support. Both bounds on \(A_{0.5}\) are attained on
+both layers at every rational \(D\in[0,1]\).
+\end{proposition}
+\begin{proof}
+Let \(R=R_{0.5}(X,Y)=\sum_i\sqrt{f_i g_i}\). Factoring the absolute
+difference in \eqref{eq:d} and applying Cauchy--Schwarz gives
+\[
+ (2D)^2
+ \le \sum_i(\sqrt{f_i}-\sqrt{g_i})^2
+       \sum_i(\sqrt{f_i}+\sqrt{g_i})^2
+ =4(1-R^2).
+\]
+This proves the lower bound and its equality condition. For the comparison
+with Gini, use the ordered-pair overlap from Proposition~\ref{prop:gini}:
+\[
+ 1-\mathrm{Gini}
+ =\sum_{i,j}\min(f_i g_j,g_i f_j)
+ \le \sum_{i,j}\sqrt{f_i g_i}\sqrt{f_j g_j}
+ =R^2.
+\]
+The termwise inequality is an equality whenever either product is zero,
+and otherwise exactly when \(f_i g_j=g_i f_j\). This gives the
+common-support ratio condition. Proposition~\ref{prop:gini} supplies
+the final inequality in the chain.
+
+The identity \(1-D=\sum_i\min(f_i,g_i)\) gives \(R\ge 1-D\).
+For each context the geometric mean equals the smaller share
+exactly when either share is zero or the shares agree. This proves
+the stated equality condition at \(A_{0.5}=2D-D^2\).
+The two constructions in Proposition~\ref{prop:gini} give sharpness.
+The two equal-size tracts have \(R=\sqrt{1-D^2}\), and the shared
+tract with the two pure tracts gives \(R=1-D\). Use tract cliques
+for the graph constructions.
+\end{proof}
+
+The bounds on \(A_{0.5}\) at fixed \(D\) are the classical bounds on
+the Bhattacharyya coefficient \(R\) expressed on the Atkinson scale
+\cite[Proposition~1]{sason2015}. The Gini comparison identifies when
+the two measures distinguish distributions with the same dissimilarity.
+For instance, at \(D=1/2\) the two equally populated tracts with
+compositions \(3:1\) and \(1:3\) give \(A_{0.5}=1/4\) and
+\(\mathrm{Gini}=1/2\). The shared tract with two pure tracts attains
+\(A_{0.5}=\mathrm{Gini}=3/4\).
+
+\begin{proposition}[Directional Atkinson at \(b=0.1\)]\label{prop:atkinson-directional}
+Fix \(b=0.1\) and \(D=d\), where \(0<d<1\). Define
+\[
+ M_b(d)=\max_{0\le a\le 1-d}
+ \bigl[(a+d)^b a^{1-b}+(1-a-d)^b(1-a)^{1-b}\bigr].
+\]
+On both layers,
+\[
+ 1-M_b(d)^{1/(1-b)}\le A_b(X,Y)\le 1-(1-d)^{1/(1-b)} .
+\]
+For rational \(d\), the upper bound is attained on both layers.
+The lower bound is the infimum on both layers at that exact \(d\).
+The maximum defining \(M_b(d)\) has a unique interior optimizer.
+\end{proposition}
+\begin{proof}
+Let \(B=\{i:f_i>g_i\}\) and \(a=\sum_{i\in B}g_i\).
+The sum of the positive gaps is \(d\), so the group masses in \(B\)
+are \(a+d,a\), and their masses in its complement are \(1-a-d,1-a\).
+For either block \(C\), H\"older's inequality gives
+\[
+ \sum_{i\in C} f_i^b g_i^{1-b}
+ \le \biggl(\sum_{i\in C} f_i\biggr)^b
+      \biggl(\sum_{i\in C} g_i\biggr)^{1-b}.
+\]
+Adding the two bounds gives \(R_b\le M_b(d)\).
+Conversely, the two block mass pairs define a two-context instance
+with \(D=d\) for every \(a\in[0,1-d]\). For rational \(a,d\) the pairs
+can be realized by integer tract counts and by tract cliques.
+Rational \(a\) can approach the optimizer with \(d\) held fixed, so
+continuity gives the infimum.
+
+The second derivative of the first term on the interior is
+\(-b(1-b)d^2(a+d)^{b-2}a^{-1-b}<0\).
+For the second term, interchange \(b\) and \(1-b\) and substitute
+\(1-d-a\) for \(a\). Thus the objective is strictly concave.
+At each endpoint, the inward gain from the vanishing term has
+order \(a^{1-b}\) or \((1-d-a)^b\), while the other term changes at most
+linearly. The unique maximizer is therefore interior.
+
+Each overlap term is at least \(\min(f_i,g_i)\), so \(R_b\ge1-d\).
+Equality holds precisely when the shares agree wherever both are
+positive. The shared tract with two pure tracts in
+Proposition~\ref{prop:gini} realizes this condition.
+\end{proof}
+
+Equality at the lower bound requires proportional group-share vectors
+within each block, by equality in H\"older, and block masses given by
+the optimizer. At \(D=0\) and \(D=1\), the scores are zero and one,
+respectively. The two-context reduction is an instance of the minimum
+\(f\)-divergence problem at fixed total variation~\cite{gilardoni2006,gilardoni2010},
+since \(1-R_b\) is the \(f\)-divergence generated by \(s\mapsto 1-s^b\).
+
+\begin{proposition}[Directional Atkinson at \(b=0.9\)]\label{prop:atkinson-09}
+For \(D=d\in(0,1)\), the sharp bounds on both layers are
+\[
+ 1-M_{0.1}(d)^{10}\le A_{0.9}(X,Y)\le 1-(1-d)^{10}.
+\]
+At each rational \(d\), the lower bound is an infimum and the upper
+bound is attained. At the same \(d\), there are instances in which
+reversing the focal group changes \(A_{0.9}\) from \(d\) to
+\(1-(1-d)^9\). This change can occur on either layer at every rational
+\(d\in(0,1)\).
+\end{proposition}
+\begin{proof}
+Apply the increasing map \(z\mapsto 1-(1-z)^9\) in
+\eqref{eq:atkinson-reversal} to the bounds and sharpness constructions
+of Proposition~\ref{prop:atkinson-directional} with the labels reversed.
+For the second claim, choose two tracts with group shares \(f=(1,0)\)
+and \(g=(1-d,d)\). The overlaps in the two directions are
+\((1-d)^{0.1}\) and \((1-d)^{0.9}\), respectively. Raising each to the
+tenth power gives the stated scores. Rational shares can be realized
+by integer counts, and Proposition~\ref{prop:cliques} transfers the
+example to the graph layer.
+\end{proof}
+
+\begin{proposition}[Interaction at fixed dissimilarity]\label{prop:interaction}
+On either layer, interaction satisfies
+\[
+ (1-p)(1-D)\le I_{X\to Y}
+ \le (1-p)\bigl[1-4p(1-p)D^2\bigr].
+\]
+The lower bound is attained for all rational \(D\) and \(p\in(0,1)\).
+The upper bound is attained at every rational \(D\) when \(p=1/2\).
+Moreover, \(p I_{X\to Y}=(1-p)I_{Y\to X}\).
+\end{proposition}
+\begin{proof}
+By \eqref{eq:masses} and \eqref{eq:exposure},
+\(pI_{X\to Y}=\sum_i w_i q_i(1-q_i)=(1-p)I_{Y\to X}\).
+For \(f_i\ge g_i\) one has
+\(f_i(1-q_i)=(1-p)f_i g_i/w_i\ge(1-p)g_i\), since
+\(w_i=pf_i+(1-p)g_i\le f_i\).
+When \(g_i\ge f_i\), the same expression is at least \((1-p)f_i\),
+since \(w_i\le g_i\). Summing gives the lower bound, with equality
+when the shares agree on their common support. The construction with a
+shared tract and two pure tracts attains equality.
+
+For the upper bound, \eqref{eq:eta} and the complement identity give
+\(I_{X\to Y}=(1-p)-\sum_iw_i(q_i-p)^2/p\).
+Also \(\sum_i w_i|q_i-p|=2p(1-p)D\) by \eqref{eq:masses}.
+Cauchy--Schwarz gives the upper bound. For \(p=1/2\), the two
+equal-size tracts with shares \((1+D)/2\) and \((1-D)/2\)
+give constant \(|q_i-p|\) and attain equality. Proposition~\ref{prop:cliques}
+transfers both constructions to the graph layer.
+\end{proof}
+
+\begin{proposition}[Isolation under pooling]\label{prop:isolation}
+Pool contexts according to any partition after assigning their masses.
+Then isolation weakly decreases. The decrease equals
+\[
+ \frac{1}{p}\sum_{B}\sum_{i\in B} w_i(q_i-q_B)^2,
+ \qquad q_B=\frac{\sum_{i\in B}w_iq_i}{\sum_{i\in B}w_i},
+\]
+where the outer sum ranges over blocks of positive mass. In particular,
+pooling leaves isolation unchanged exactly when each block has constant
+composition on its positive-mass contexts.
+\end{proposition}
+\begin{proof}
+The contribution of a block to the original isolation is
+\(\sum_{i\in B}w_iq_i^2/p\), by \eqref{eq:masses} and
+\eqref{eq:exposure}. The contribution after pooling is
+\((\sum_{i\in B}w_i)q_B^2/p\). Subtract, expand the square in the
+claimed formula, and use the definition of \(q_B\).
+\end{proof}
+
+\begin{proposition}[Correlation ratio as prediction gain]\label{prop:eta}
+Let \(Z\) be the indicator that a uniform person belongs to \(X\), and
+let \(J\) be their context under the assignment in Section~\ref{sec:prelim}.
+Among all real-valued predictions of \(Z\) based on \(J\), the minimum
+mean squared error is \(p(1-p)(1-\eta^2)\). Thus \(\eta^2\) is the
+fraction of baseline mean squared error removed by observing the context.
+\end{proposition}
+\begin{proof}
+For any prediction \(s_i\) at context \(i\),
+\[
+ \operatorname{E}[(Z-s_i)^2\mid J=i]=q_i(1-q_i)+(q_i-s_i)^2.
+\]
+The minimum is attained by \(s_i=q_i\) for every positive-mass context.
+The best constant predictor is \(p\), with error \(p(1-p)\).
+Subtracting the optimal context-based error from this baseline gives
+\(\sum_i w_i(q_i-p)^2\), which equals \(p(1-p)\eta^2\) by
+\eqref{eq:eta}.
+\end{proof}
+
+\section{Concentration and centralization}\label{sec:geography}
+
+Let \(a_i\) be the land area of tract \(i\). Measures 10--15 use the
+geographic layer. When tracts are vertices of a region graph, apply the
+same formulas to their geographic attributes. A person graph on social
+ties alone does not supply land areas or the urban reference geography
+required here.
+
+\paragraph{10. Duncan's delta (\md, eq.~10).}
+For positive total land area, delta compares the distribution of \(X\)
+residents with the distribution of land:
+\begin{equation}\label{eq:delta}
+ \mathrm{DEL}=\frac12\sum_{i\in\mathcal R}
+ \left|\frac{n_{iX}}{n_X}-\frac{a_i}{\sum_{j\in\mathcal R}a_j}\right|.
+\end{equation}
+Include unpopulated tracts with land area. The score is the total
+excess share of \(X\) over land in tracts with a positive gap. It
+vanishes exactly when the two distributions agree. Point locations
+require an assignment of land to units before this formula can be used.
+
+\paragraph{11. Absolute concentration (\md, eq.~11, with exact-fill benchmarks).}
+For \(S\in\{X,Y\}\), write
+\(\bar a_S=\sum_{i\in\mathcal R}n_{iS}a_i/n_S\) for the mean
+home-tract area of group \(S\). Let
+\[
+ \mathcal Z=\{(z_i)_{i\in\mathcal R}:
+                  z_i\in\{0,\ldots,t_i\},\ \sum_{i\in\mathcal R}z_i=n_X\}.
+\]
+The minimum and maximum attainable mean areas under fixed tract
+populations are
+\[
+ L_{\mathrm{ex}}=\min_{z\in\mathcal Z}\frac{\sum_i z_i a_i}{n_X},
+ \qquad
+ U_{\mathrm{ex}}=\max_{z\in\mathcal Z}\frac{\sum_i z_i a_i}{n_X}.
+\]
+For the minimum, fill tracts in increasing area order and take only
+the remaining population from the last tract. Indeed, if a smaller
+tract has spare capacity and a larger tract has a positive allocation,
+moving one unit to the smaller tract decreases the objective. The same
+exchange along a fixed order of equal-area tracts leaves the objective
+unchanged, so a sorted fill attains the minimum. Reverse the order for
+the maximum. When \(U_{\mathrm{ex}}>L_{\mathrm{ex}}\), define
+\begin{equation}\label{eq:aco}
+ \mathrm{ACO}=\frac{U_{\mathrm{ex}}-\bar a_X}{U_{\mathrm{ex}}-L_{\mathrm{ex}}}.
+\end{equation}
+The observed allocation is feasible, so the score is in \([0,1]\);
+the minimum and maximum mean areas yield one and zero, respectively.
+If the benchmarks coincide, ACO is undefined.
+
+\paragraph{12. Relative concentration (\md, eq.~12).}
+Let \(L_{\mathrm{tr}}\) be the population-weighted mean area of the
+shortest prefix of tracts in increasing area order whose population is at
+least \(n_X\). Let \(U_{\mathrm{tr}}\) be the corresponding mean in
+decreasing area order. Both include the entire final tract. If the order
+of tied tracts affects these benchmarks, record the tie order used.
+With positive tract areas and \(L_{\mathrm{tr}}<U_{\mathrm{tr}}\), define
+\begin{equation}\label{eq:rco}
+ \mathrm{RCO}=\frac{\bar a_X/\bar a_Y-1}{L_{\mathrm{tr}}/U_{\mathrm{tr}}-1}.
+\end{equation}
+Positive scores correspond to smaller mean home-tract area for \(X\)
+and negative scores to smaller mean area for \(Y\). The score is undefined
+if the benchmarks coincide. Its lower endpoint need not be \(-1\).
+For two equally populated tracts of areas \(1\) and \(3\), with \(X\)
+in the larger tract and \(Y\) in the smaller, the score is
+\((3-1)/(1/3-1)=-3\).
+
+\paragraph{13. Proportion in the central city (\md, eq.~13).}
+Let \(V_{\mathrm{cc}}\subseteq V\) be the residents whose homes fall
+within the designated central-city boundary. For a metropolitan study
+population \(V\),
+\begin{equation}\label{eq:pcc}
+ \mathrm{PCC}=\frac{|X\cap V_{\mathrm{cc}}|}{n_X}.
+\end{equation}
+Record the boundary used for each observation period.
+
+\paragraph{14--15. Absolute and relative centralization (\md, eqs.~15 and 14).}
+Order tracts by distance to the designated central business district.
+Pool equal distances into levels \(1,\ldots,k\). Let \(F_r\), \(J_r\),
+and \(L_r\) be the cumulative shares of group \(X\), group \(Y\), and
+land area through level \(r\). All three start at zero at level \(0\).
+For cumulative shares \(F\) and \(B\), define
+\[
+ \Phi(F,B)=\sum_{r=1}^k (F_{r-1}B_r-B_{r-1}F_r).
+\]
+Then, with positive total land area for ACE,
+\begin{equation}\label{eq:centralization}
+ \mathrm{ACE}=\Phi(F,L),\qquad \mathrm{RCE}=\Phi(F,J).
+\end{equation}
+To see the pairwise interpretation, let \(R_X,R_B\) be independent
+distance levels sampled from the distributions with cumulative shares
+\(F,B\). Conditioning on the later level gives
+\[
+ \Pr(R_X<R_B)-\Pr(R_B<R_X)
+ =\sum_{r=1}^k \bigl[F_{r-1}(B_r-B_{r-1})-
+                         B_{r-1}(F_r-F_{r-1})\bigr]
+ =\Phi(F,B).
+\]
+The comparison draw is a uniform location by land area for ACE and a
+uniform \(Y\) resident for RCE. The score lies in \([-1,1]\), with
+ties contributing zero.
+
+\begin{proposition}[Duncan's delta and density thresholds]
+Among all unions of tracts, the largest absolute gap between the share
+of \(X\) residents and the share of land is \(\mathrm{DEL}\).
+A maximizing union consists of the tracts with
+\(n_{iX}>n_X a_i/\sum_j a_j\).
+\end{proposition}
+\begin{proof}
+The signed gaps in \eqref{eq:delta} sum to zero. The sum of the positive
+gaps is half the sum of their absolute values. No union can have a larger
+positive gap, and its complement has the opposite gap.
+\end{proof}
+
+\begin{proposition}[ACO and area scale]
+For fixed tract populations and fixed \(n_X\), a reassignment that moves
+one \(X\) resident from tract \(i\) to tract \(j\), replacing a \(Y\)
+resident there, changes ACO by
+\((a_i-a_j)/(n_X(U_{\mathrm{ex}}-L_{\mathrm{ex}}))\).
+ACO is invariant under any common positive affine transformation of
+the tract areas that preserves admissible areas.
+\end{proposition}
+\begin{proof}
+The feasible allocations and benchmarks are fixed during the reassignment.
+Only \(\bar a_X\) changes, by \((a_j-a_i)/n_X\).
+Under an area transformation \(a_i\mapsto \alpha a_i+\beta\) with
+\(\alpha>0\), every feasible mean changes by the same affine transformation.
+Both differences in \eqref{eq:aco} therefore scale by \(\alpha\).
+\end{proof}
+
+\begin{proposition}[Relative concentration can exceed one]
+Whole-tract RCO can exceed one even with equally populated tracts and
+equal group sizes.
+\end{proposition}
+\begin{proof}
+Take three tracts of areas \(1,2,100\), each with two residents.
+Put both residents of the smallest tract and one resident of the middle
+tract in \(X\), and the remainder in \(Y\). The whole-tract benchmarks
+are \(L_{\mathrm{tr}}=3/2\) and \(U_{\mathrm{tr}}=51\). The observed
+ratio of group means is \(4/202< (3/2)/51\). In \eqref{eq:rco} the
+denominator is negative, so the score exceeds one.
+\end{proof}
+
+\begin{proposition}[PCC with split tracts]
+Suppose the number \(c_i\) of central-city residents in each tract is known,
+along with \(n_{iX}\) and \(t_i\), but group membership inside the boundary
+is unknown. The sharp lower and upper bounds on PCC are
+\[
+ \frac{\sum_i\max\{0,n_{iX}-(t_i-c_i)\}}{n_X},
+ \qquad
+ \frac{\sum_i\min\{n_{iX},c_i\}}{n_X}.
+\]
+\end{proposition}
+\begin{proof}
+In tract \(i\), at most \(t_i-c_i\) members of \(X\) can live outside
+the central city and at most \(c_i\) can live inside. The lower
+endpoint is attained by filling outside places first, and the upper
+endpoint by filling inside places first. Tracts can attain their
+respective endpoints simultaneously.
+\end{proof}
+
+\begin{proposition}[Centralization and ranks]
+For a comparator with cumulative level shares \(B\), define
+\(s_r=1-B_r-B_{r-1}\). Both centralization scores are the mean of
+\(s_r\) under the \(X\) distribution, using \(B=L\) for ACE and \(B=J\)
+for RCE. With the comparator held fixed, moving \(X\) mass inward
+weakly increases the score. A move from level \(r\) to level \(j<r\)
+strictly increases it exactly when the comparator assigns positive
+mass to some level from \(j\) through \(r\).
+\end{proposition}
+\begin{proof}
+Conditional on the \(X\) draw being at level \(r\), the probabilities
+that it is closer and farther are \(1-B_r\) and \(B_{r-1}\).
+Their difference is \(s_r\). For \(j<r\), the difference
+\(s_j-s_r\) is \((B_r-B_j)+(B_{r-1}-B_{j-1})\), which is positive
+exactly under the stated condition.
+\end{proof}
+
+\section{Clustering and distance-decay exposure}\label{sec:proximity}
+
+\paragraph{Locations and proximity.}
+Let \(\mathcal L\) be \(\mathcal R\) on the geographic layer and \(V\)
+on the graph layer. Let \(\lambda(u)\) be the location of \(u\): its
+home tract in the first case and its vertex in the second.
+Write \(b_{iS}=|\{u\in S:\lambda(u)=i\}|\), so \(b_{iS}=n_{iS}\)
+on the geographic layer. Use a nonnegative geographic proximity matrix
+\(c_{ij}\), including within-tract entries. On the person graph let
+\(d_G(i,j)\) be shortest-path distance in hops, with \(d_G(i,j)=\infty\)
+for disconnected pairs. For a specified scale \(\ell>0\) in hops,
+set
+\begin{equation}\label{eq:kernel}
+ c_{ij}=\exp(-d_G(i,j)/\ell),\qquad \exp(-\infty)=0 .
+\end{equation}
+In particular, \(c_{ii}=1\) on that layer. For \(S\in\{X,Y,V\}\) and
+\(i\in\mathcal L\), define the total proximity weight and mean pair
+proximity by
+\begin{equation}\label{eq:proximity}
+ M_i(S)=\sum_{j\in\mathcal L} c_{ij}b_{jS},\qquad
+ \mu(S)=\sum_{i\in\mathcal L}\frac{b_{iS}}{n_S}\frac{M_i(S)}{n_S}.
+\end{equation}
+Thus \(\mu(S)\) is the expected proximity of two independent uniform
+draws from \(S\), allowing self-pairs. On the graph layer the self-pairs
+contribute \(1/n_S\) to this mean. On the geographic layer, all pairs
+whose residents occupy the same tract use the same within-tract entry.
+
+\paragraph{16. Absolute clustering (\md, eq.~16).}
+For \(m=|\mathcal L|\), define
+\begin{align*}
+ A_{\mathrm{cl}}&=\sum_{i\in\mathcal L}\frac{b_{iX}}{n_X}M_i(X),&
+ C_{\mathrm{cl}}&=\sum_{i\in\mathcal L}\frac{b_{iX}}{n_X}M_i(V),&
+ B_{\mathrm{cl}}&=\frac{n_X}{m^2}\sum_{i,j\in\mathcal L}c_{ij}.
+\end{align*}
+The first two quantities average total destination weight in \(X\)
+and in \(V\) over uniform \(X\) origins. The baseline uses a uniform
+origin location and a mass of \(n_X/m\) at each destination location.
+Define
+\begin{equation}\label{eq:acl}
+ \mathrm{ACL}=\frac{A_{\mathrm{cl}}-B_{\mathrm{cl}}}
+                   {C_{\mathrm{cl}}-B_{\mathrm{cl}}}.
+\end{equation}
+The geographic formula requires a nonzero denominator. Report the
+graph score only for \(C_{\mathrm{cl}}>B_{\mathrm{cl}}\), as in the
+approved graph definition. On the graph layer \(m=n\), so
+\(A_{\mathrm{cl}}=n_X\mu(X)\) and \(B_{\mathrm{cl}}=n_X\mu(V)\).
+Consequently the reported graph score is positive exactly when
+\(\mu(X)>\mu(V)\).
+
+\paragraph{17. Spatial proximity (\md, eqs.~17--19).}
+For \(\mu(V)>0\), define
+\begin{equation}\label{eq:sp}
+ \mathrm{SP}=\frac{p\mu(X)+(1-p)\mu(Y)}{\mu(V)}.
+\end{equation}
+The numerator is the mean proximity obtained by drawing a uniform
+person and then a uniform member of that person's group. The
+denominator is the mean under two independent draws from \(V\).
+
+\paragraph{18. Relative clustering (\md, eq.~20).}
+For \(\mu(Y)>0\), define
+\begin{equation}\label{eq:rcl}
+ \mathrm{RCL}(X,Y)=\frac{\mu(X)}{\mu(Y)}-1 .
+\end{equation}
+A zero score indicates equal within-group means. It is compatible
+with zero proximity across groups. For example, two disjoint
+equal-size pure cliques have equal within-group means.
+
+\paragraph{19--20. Distance-decay interaction and isolation (\md, eqs.~21--22).}
+For \(S\in\{Y,X\}\), let
+\begin{equation}\label{eq:dp}
+ \mathrm{DP}^{*}_{XS}=\sum_{i:b_{iX}>0}\frac{b_{iX}}{n_X}
+                                  \frac{M_i(S)}{M_i(V)},
+\end{equation}
+provided \(M_i(V)>0\) at every included origin. The graph definition
+satisfies this condition by the self-weight. Select an origin person
+uniformly from \(X\), then select a destination with probability
+proportional to proximity from the origin. Equation~\eqref{eq:dp}
+is the probability of drawing a destination in \(S\).
+Measure 19 takes \(S=Y\) and measure 20 takes \(S=X\).
+Normalization occurs at each origin, so the first draw stays uniform
+over \(X\) regardless of the total proximity weight at its location.
+Since \(M_i(X)+M_i(Y)=M_i(V)\), the two scores sum to one.
+
+\subsection{Changing cross-group proximity}\label{sec:cross-proximity}
+
+On a person graph, fix the symmetric proximity weights \(c_{uv}\)
+of \eqref{eq:kernel}. For \(\lambda\in[0,1]\) multiply the weight
+of each cross-group pair by \(\lambda\), keeping all other weights
+fixed. This defines a comparison of proximity matrices.
+In particular, the perturbed weights need not arise from shortest
+paths for another distance scale.
+
+\begin{theorem}[Cross-group proximity]\label{thm:cross-proximity}
+As \(\lambda\) increases, SP weakly decreases, RCL is constant,
+distance-decay interaction weakly increases, and distance-decay
+isolation weakly decreases. The changes are strict for SP and
+distance-decay exposure precisely when some cross-group pair has
+positive initial weight.
+
+For graph ACL, let \(A=A_{\mathrm{cl}}\), let \(B_0\) be the
+baseline at \(\lambda=0\), and let \(C_1\) be the mean total
+cross-group destination weight from a uniform \(X\) origin at
+\(\lambda=1\). On its reporting domain,
+\[
+ \mathrm{ACL}(\lambda)=
+ \frac{A-B_0-2p^2\lambda C_1}
+      {A-B_0+(1-2p^2)\lambda C_1}.
+\]
+The reporting domain consists of the \(\lambda\in[0,1]\) for which
+the denominator is positive. If \(C_1>0\), ACL decreases when
+\(A>B_0\), increases when \(A<B_0\), and is constant when \(A=B_0\),
+in each case on its reporting domain.
+\end{theorem}
+\begin{proof}
+The within-group means are fixed. The population mean is
+\(p^2\mu(X)+(1-p)^2\mu(Y)+2p(1-p)\lambda\mu_{XY}\), where
+\(\mu_{XY}\) is the initial cross-group mean. The numerator of SP
+is fixed and positive by the self-weights. This gives the SP
+claim, and the within-group ratio defining RCL is constant.
+For an \(X\) origin \(u\), write \(S_u\) and \(T_u\) for its
+initial total weights to groups \(X\) and \(Y\). The probability
+of drawing \(Y\) is \(\lambda T_u/(S_u+\lambda T_u)\).
+Since \(S_u\ge1\), this probability increases strictly if \(T_u>0\).
+Averaging and taking the complement prove the exposure claims.
+
+In ACL, \(A\) is fixed and the total destination weight
+\(C_{\mathrm{cl}}\) is \(A+\lambda C_1\). Symmetry gives total
+cross-group weight \(2n_X C_1\) in the ordered-pair sum.
+The baseline therefore becomes
+\(B_0+(n_X/n^2)2n_X\lambda C_1=B_0+2p^2\lambda C_1\).
+Substitution gives the displayed formula. Its derivative is
+\(-C_1(A-B_0)\) divided by the square of the denominator.
+If \(C_1=0\), the perturbation has no effect.
+\end{proof}
+
+The ACL exception can occur with shortest-path weights as the
+initial matrix. A single edge with opposite labels gives \(A=1\)
+and \(B_0=1/2\), so ACL decreases. For an increasing example, take
+a four-vertex \(Y\) clique, attach one \(X\) vertex to one vertex
+of that clique, and add two isolated \(X\) vertices. Set
+\(\exp(-1/\ell)=9/10\). Then \(A=1\), \(B_0=267/245>1\), and
+\(C_1=111/100\). The denominator is positive at \(\lambda=1\)
+and negative at \(\lambda=0\), so ACL increases where it is
+reported and becomes unreportable under sufficient attenuation.
+
+The SP, RCL, and distance-decay conclusions also apply to symmetric
+geographic proximity on person pairs with positive self-weights
+when the perturbation is defined on those pairs. If a tract
+contains both groups, the perturbation generally cannot be
+represented by one modified proximity value per tract pair.
+The ACL formula uses one person per location and its baseline
+calculation is specific to that setting.
+
+\subsection{Additional properties of the proximity measures}
+
+\begin{proposition}[Domain of graph absolute clustering]
+The condition \(C_{\mathrm{cl}}>B_{\mathrm{cl}}\) can fail even
+with both groups present and with all self-weights equal to one.
+\end{proposition}
+\begin{proof}
+Take five isolated \(X\) vertices and a five-vertex clique in \(Y\).
+Write \(t=\exp(-1/\ell)\). Then \(A_{\mathrm{cl}}=C_{\mathrm{cl}}=1\)
+and \(B_{\mathrm{cl}}=(10+20t)/20=1/2+t\).
+The denominator in \eqref{eq:acl} vanishes at \(t=1/2\) and becomes
+negative for larger \(t\). For smaller \(t\) the reported score is one.
+\end{proof}
+
+\begin{proposition}[Cross-group proximity and SP]
+Assume \(c_{ij}=c_{ji}\) and \(\mu(V)>0\).
+Let \(\mu_{XY}\) denote the mean proximity of independent uniform
+draws from \(X\) and \(Y\). Then
+\[
+ \mathrm{SP}-1=
+ \frac{p(1-p)\bigl(\mu(X)+\mu(Y)-2\mu_{XY}\bigr)}{\mu(V)}.
+\]
+In particular, \(\mathrm{SP}>1\) precisely when the cross-group mean is
+less than the arithmetic mean of the two within-group means.
+\end{proposition}
+\begin{proof}
+Conditioning two independent population draws on their groups gives
+\(\mu(V)=p^2\mu(X)+(1-p)^2\mu(Y)+2p(1-p)\mu_{XY}\).
+Subtract this expression from the numerator of \eqref{eq:sp}.
+\end{proof}
+
+\begin{proposition}[Scale reversal for relative clustering]
+The sign of graph RCL can reverse as the distance scale increases,
+even on a graph with no cross-group edges.
+\end{proposition}
+\begin{proof}
+Take two isolated \(X\) vertices and a three-vertex clique in \(Y\).
+Then \(\mu(X)=1/2\) and
+\(\mu(Y)=(1+2\exp(-1/\ell))/3\).
+Their order reverses at \(\ell=1/\log 4\), where \(\log\) denotes the
+natural logarithm.
+\end{proof}
+
+\begin{proposition}[Interaction at extreme scales]
+On a person graph, \(\mathrm{DP}^{*}_{XY}\) tends to zero as
+\(\ell\) tends to zero. As \(\ell\) tends to infinity, it tends to
+\[
+ \sum_B\frac{|X\cap B|}{n_X}\frac{|Y\cap B|}{|B|},
+\]
+where \(B\) ranges over the connected components. In a connected graph
+the second limit is \(1-p\).
+\end{proposition}
+\begin{proof}
+At small scale all off-diagonal weights tend to zero, while the
+origin's weight remains one. At large scale each reachable destination
+has limiting weight one and each unreachable destination has weight
+zero. Each origin's normalized destination distribution then tends
+to the uniform distribution on its component. Averaging over \(X\)
+origins gives the result.
+\end{proof}
+
+\begin{proposition}[Nonmonotone isolation]
+There is a connected graph for which \(\mathrm{DP}^{*}_{XX}\)
+is nonmonotone in the graph distance scale.
+\end{proposition}
+\begin{proof}
+Take a star with three leaves in \(X\) and its center in \(Y\).
+Writing \(t=\exp(-1/\ell)\), an \(X\) origin gives weight one to
+itself, \(t\) to \(Y\), and \(t^2\) to each of the other two leaves.
+Thus interaction is \(t/(1+t+2t^2)\), whose derivative in \(t\) is
+\((1-2t^2)/(1+t+2t^2)^2\). Since \(t\) increases with \(\ell\),
+interaction first increases and then decreases. Its complement,
+isolation, first decreases and then increases.
+\end{proof}
+
+\begin{thebibliography}{5}
+\bibitem{md}
+D. S. Massey and N. A. Denton.
+The dimensions of residential segregation.
+\emph{Social Forces}, 67(2):281--315, 1988.
+\href{https://doi.org/10.1093/sf/67.2.281}{doi:10.1093/sf/67.2.281}.
+\bibitem{melbourne2020}
+J. Melbourne.
+Strongly convex divergences.
+\emph{Entropy}, 22(11):1327, 2020.
+\href{https://doi.org/10.3390/e22111327}{doi:10.3390/e22111327}.
+
+\bibitem{sason2015}
+I. Sason.
+Tight bounds for symmetric divergence measures and a refined bound for
+lossless source coding.
+\emph{IEEE Transactions on Information Theory}, 61(2):701--707, 2015.
+\href{https://arxiv.org/abs/1403.7164}{arXiv:1403.7164}.
+\bibitem{gilardoni2006}
+G. L. Gilardoni.
+On the minimum \(f\)-divergence for given total variation.
+\emph{Comptes Rendus Math\'ematique}, 343(11--12):763--766, 2006.
+\href{https://doi.org/10.1016/j.crma.2006.10.027}{doi:10.1016/j.crma.2006.10.027}.
+
+\bibitem{gilardoni2010}
+G. L. Gilardoni.
+Corrigendum to the note on the minimum \(f\)-divergence for given total variation.
+\emph{Comptes Rendus Math\'ematique}, 348(5--6):299, 2010.
+\href{https://doi.org/10.1016/j.crma.2010.02.006}{doi:10.1016/j.crma.2010.02.006}.
+\end{thebibliography}
+\end{document}

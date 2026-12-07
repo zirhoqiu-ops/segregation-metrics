@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\newcommand{\md}{\textbf{Original.}\ }
+\newcommand{\gr}{\par\textbf{Graph definition and justification.}\ }
+\newcommand{\mi}{\par\textbf{Graph interpretation.}\ }
+\begin{document}
+{\LARGE\bfseries Segregation measures on graphs\par}
+{\large Extensions of all 20 measures in Massey and Denton (1988)\par}
+
+\section*{Reading the formulas}
+\(X\) and \(Y\) are two sets of people. The counts are \(n_X=|X|\) and \(n_Y=|Y|\). The total number of people is \(T=n_X+n_Y\). Both groups are present.
+
+\textbf{Three fractions with three different denominators.} Suppose a city has 1,000 people, 300 of whom belong to \(X\). Tract \(i\) has 100 residents, 60 of whom belong to \(X\).
+\begin{center}
+\begin{tabular}{ll}
+\textbf{Fraction} & \textbf{Calculation}\\
+City residents belonging to \(X\) & \(300/1000=0.30\)\\
+Residents of tract \(i\) belonging to \(X\) & \(60/100=0.60\)\\
+Members of \(X\) living in tract \(i\) & \(60/300=0.20\)
+\end{tabular}
+\end{center}
+Throughout, \(x_i,y_i\) count the people from the two groups living at location \(i\), and \(t_i=x_i+y_i\) counts all residents there. Omit empty locations when averaging local composition. Retain their area when measuring available space.
+
+\textbf{How to count people in overlapping graph neighborhoods.} The graph has one vertex per person and undirected edges. The closed neighborhood \(N[i]\) contains \(i\) and everyone directly connected to \(i\). Person \(u\) has \(\deg(u)\) neighbors, so they occur in \(1+\deg(u)\) closed neighborhoods. Each receives an equal share of that person's unit weight. For either group \(Z\), write
+\[
+ b_i^Z=\sum_{u\in Z\cap N[i]}\frac1{1+\deg(u)},\qquad
+ m_i=b_i^X+b_i^Y .
+\]
+Thus \(b_i^X\) is the weight contributed by members of \(X\) to neighborhood \(i\). The superscript identifies the group. The total weight there is \(m_i\). For example, \(b_i^X/m_i\) answers what fraction of this neighborhood's weight comes from \(X\), while \(b_i^X/n_X\) answers what fraction of all \(X\) weight goes here. The graph evenness and ordinary exposure formulas use these quantities. If each person assigns all their weight to their own tract, the same construction recovers the residential formulas.
+
+\textbf{Which graph is being measured?} Concentration and centralization can use a graph of locations with resident counts. Clustering formulas are given for a graph of people. A subscript \(G\) on a score denotes its graph version. Equation numbers in headings refer to Massey and Denton (1988).
+
+\section{Evenness}
+\subsection*{1. Dissimilarity \(D\) (eq.~1)}
+\md Measures departure from proportional representation:
+\[
+ D=\frac12\sum_i\left|\frac{x_i}{n_X}-\frac{y_i}{n_Y}\right|.
+\]
+\gr Let \(N[i]\) contain vertex \(i\) and its neighbors. The proposed graph dissimilarity is
+\[
+ D_G=\frac12\sum_{i\in V}\left|
+ \frac1{n_X}\sum_{u\in X\cap N[i]}\frac1{1+\deg(u)}
+ -
+ \frac1{n_Y}\sum_{u\in Y\cap N[i]}\frac1{1+\deg(u)}
+ \right|.
+\]
+Here \(V\) is the set of all vertices. Each person \(u\) splits one unit of weight equally among the neighborhoods containing them. This prevents a highly connected person from supplying a full unit of representation repeatedly across neighborhoods. A neighborhood balanced by headcount can still have a weighted gap if the two groups' members split their contributions across different numbers of neighborhoods. The two terms are therefore the respective fractions of each group's total weight assigned to neighborhood \(i\).
+\mi It is the largest absolute gap between the group shares assigned to any set of contexts. Zero means matching context distributions; one means disjoint supports. A minimum graph rewiring interpretation requires a separate result.
+
+\subsection*{2. Gini \(G\) (eq.~2)}
+\md Choose two residents independently. Compare the fraction of \(X\) residents in their respective tracts. Let \(p_i=x_i/t_i\) be the fraction of tract \(i\) in group \(X\), and let \(p_{\mathrm{all}}=n_X/T\) be the fraction of the whole population in \(X\). Then
+\[
+ \mathrm{Gini}=
+ \frac{\sum_{i,j}(t_i/T)(t_j/T)\,|p_i-p_j|}
+      {2p_{\mathrm{all}}(1-p_{\mathrm{all}})}.
+\]
+The product \((t_i/T)(t_j/T)\) is the probability of selecting tract \(i\) on the first draw and tract \(j\) on the second. The denominator is the largest possible mean gap at this overall composition.
+
+\gr Let \(G=(V,E)\) be a finite, simple, undirected, unweighted graph.
+The vertex set is the disjoint union of two nonempty groups \(X,Y\).
+Write \(T=|V|\), \(p_{\mathrm{all}}=|X|/T\), and \(d_u=\deg_G(u)\).
+The closed neighborhood of \(i\) is \(N[i]=\{i\}\cup\{u:\{u,i\}\in E\}\).
+Define
+\[
+\begin{aligned}
+ a_i &= \sum_{u\in N[i]\cap X}\frac{1}{d_u+1}
+       &&\mbox{(amount assigned to }i\mbox{ by group }X),\\
+ m_i &= \sum_{u\in N[i]}\frac{1}{d_u+1}
+       &&\mbox{(amount assigned to }i\mbox{ by all vertices)},\\
+ q_i &= a_i/m_i &&\mbox{(local adjusted fraction from }X).
+\end{aligned}
+\]
+In both sums \(d_u\) is the degree of the summand vertex \(u\).
+It appears in exactly \(d_u+1\) closed neighborhoods, hence
+\(\sum_{i\in V}m_i=T\) and \(\sum_{i\in V}a_i=|X|\).
+The proposed graph Gini is
+\[
+ \boxed{\displaystyle \mathrm{Gini}_G=
+ \frac{\sum_{(i,j)\in V\times V}(m_i/T)(m_j/T)\,|q_i-q_j|}
+ {2p_{\mathrm{all}}(1-p_{\mathrm{all}})}.}
+\]
+\mi Draw two neighborhood centers independently, selecting vertex \(i\) with probability \(m_i/T\). The numerator is the expected absolute difference between their adjusted X fractions. The denominator is the largest possible expected difference at the given overall X fraction. For the path \(Y-X-Y\), the middle vertex has three vertices in its closed neighborhood, \(a_i=1/3\), \(m_i=1/2+1/3+1/2=4/3\), and \(q_i=1/4\).
+
+\subsection*{3. Entropy \(H\) (eqs.~3--5)}
+\md Let \(h(p)\) be the diversity of a population in which fraction \(p\) belongs to \(X\). Compare tract diversity, with \(p=x_i/t_i\), to overall diversity, with \(p_{\mathrm{all}}=n_X/T\):
+\[
+ H=1-\frac{\sum_i (t_i/T)h(x_i/t_i)}{h(p_{\mathrm{all}})},\qquad
+ h(p)=-p\log p-(1-p)\log(1-p),\quad 0\log0=0.
+\]
+\gr 
+\[
+H_G=1-\frac{\sum_{i\in V}m_i h(b_i^X/m_i)}{T h(p_{\mathrm{all}})}.
+\]
+Here \(b_i^X/m_i\) is the local fraction of assigned weight from \(X\), and \(m_i/T\) is the weight of that neighborhood in the average. The shortfall is mutual information between labels and contexts, since local and global shares come from a common sampling law. Concavity gives \(0\le H\le1\).
+\mi It is the fraction of uncertainty about a person's group resolved by observing their context. Categorical entropy gives the multigroup analogue.
+
+\subsection*{4--6. Atkinson \(A_{.10},A_{.50},A_{.90}\) (eq.~6)}
+\md Measures unevenness with adjustable sensitivity to over- and underrepresentation. Equation (6) is equivalently
+\[
+ A_b=1-\left(\sum_i (x_i/n_X)^{b}(y_i/n_Y)^{1-b}\right)^{1/(1-b)},\qquad 0<b<1.
+\]
+\gr 
+\[
+\begin{aligned}
+ A_{.10,G}&=1-\left[\sum_{i\in V}(b_i^X/n_X)^{.10}(b_i^Y/n_Y)^{.90}\right]^{10/9},\\
+ A_{.50,G}&=1-\left[\sum_{i\in V}\sqrt{(b_i^X/n_X)(b_i^Y/n_Y)}\right]^2,\\
+ A_{.90,G}&=1-\left[\sum_{i\in V}(b_i^X/n_X)^{.90}(b_i^Y/n_Y)^{.10}\right]^{10}.
+ \end{aligned}
+\]
+Here \(b\) is the sensitivity parameter. Each graph formula compares the fractions of the two groups assigned to neighborhood \(i\), namely \(b_i^X/n_X\) and \(b_i^Y/n_Y\). H\"older's inequality bounds it by one, with equality when the distributions agree. Disjoint supports give zero overlap.
+\mi \(A_{.10}\) emphasizes changes in contexts where \(X\) is underrepresented and \(A_{.90}\) emphasizes overrepresentation. \(A_{.50}\) treats the labels symmetrically. Keep the focal label fixed for asymmetric comparisons.
+
+\section{Exposure}
+Choose a focal person uniformly, draw a context from their assignment probabilities, then draw a person in that context in proportion to their assigned mass. For instance, an origin with three friends chooses each of its four closed neighborhoods with probability one quarter. This measures potential contact through shared context and recovers the tract experiment under deterministic assignment. When direct observed ties are the target, the team's one-hop exposure averages each focal person's fraction of neighbors in the target group, with an isolate rule. The variance identity for \(V\) below uses the shared-context experiment.
+
+\subsection*{7. Interaction \({}_XP_Y^*\) (eq.~7)}
+\md Measures exposure from \(X\) to \(Y\) as \(\sum_i (x_i/n_X)(y_i/t_i)\).
+\gr 
+\[
+I_{XY,G}=\frac1{n_X}\sum_{i\in V} b_i^X\frac{b_i^Y}{m_i}.
+\]
+The same sum follows from the graph sampling experiment, with neighborhood probability \(b_i^X/n_X\) and local \(Y\) fraction \(b_i^Y/m_i\).
+\mi It is the expected \(Y\) share experienced by a random \(X\) person through their context. Reversing the direction generally changes the score.
+
+\subsection*{8. Isolation \({}_XP_X^*\) (eq.~8)}
+\md Measures own-group exposure as \(\sum_i (x_i/n_X)(x_i/t_i)\).
+\gr 
+\[
+I_{XX,G}=\frac1{n_X}\sum_{i\in V}\frac{(b_i^X)^2}{m_i}.
+\]
+The two factors are the probability \(b_i^X/n_X\) of selecting neighborhood \(i\) and its own-group fraction \(b_i^X/m_i\). The target label is \(X\). Interaction and isolation sum to one for two groups.
+\mi It is potential contact with one's own group through shared context. The baseline is the overall fraction \(n_X/T\) when all contexts have population composition.
+
+\subsection*{9. Correlation ratio \(V\) (eq.~9)}
+\md Let \(p_{\mathrm{all}}=n_X/T\) and let \(I_{XX}\) be the residential isolation probability from entry 8. The correlation ratio is \((I_{XX}-p_{\mathrm{all}})/(1-p_{\mathrm{all}})\).
+\gr 
+\[
+\mathrm{CorrelationRatio}_G=\frac{\sum_{i\in V}(m_i/T)(b_i^X/m_i-p_{\mathrm{all}})^2}{p_{\mathrm{all}}(1-p_{\mathrm{all}})}.
+\]
+The numerator averages the squared gap between the local and global \(X\) fractions. The denominator is the variance of the population label (1 for \(X\), 0 for \(Y\)).
+\mi It is the fraction of binary group-label variance explained by graph context. This gives it an evenness interpretation as well.
+
+\section{Concentration}
+At location \(i\), \(a_i\) is measured available space and \(A=\sum_i a_i\) is total space. The counts \(x_i,y_i\) refer to people residing at the location. These measures require available space. Measured venue area preserves the literal interpretation. An independently measured resource footprint can support an analogous interpretation if it represents available space. Identical tie graphs and labels can accompany different area distributions. Topology and labels therefore cannot identify the original quantity. Degree or induced-subgraph density measures connectivity.
+
+\subsection*{10. Duncan's delta \(\mathrm{DEL}\) (eq.~10)}
+\md Measures mismatch between focal-group occupancy and land availability:
+\[
+ \mathrm{DEL}=\tfrac12\sum_i |x_i/n_X-a_i/A|.
+\]
+\gr 
+\[
+\mathrm{DEL}_G=\frac12\sum_{i\in V}\left|\frac{x_i}{n_X}-\frac{a_i}{\sum_{j\in V}a_j}\right|.
+\]
+The two fractions are the share of all \(X\) people at \(i\) and the share of all space at \(i\). Compare them on a graph of locations with measured space \(a_i\). The reference is where a randomly drawn unit of space lies.
+\mi It is the fraction of focal-group mass above its proportional allocation in locations with above-average focal-group density. It requires an explicit space measure.
+
+\subsection*{11. Absolute concentration \(\mathrm{ACO}\) (eq.~11)}
+\md Measures how small the tract of a typical \(X\) resident is relative to extremes. With \(\bar a_X=\sum_i(x_i/n_X)a_i\), the score is \(1-(\bar a_X-L)/(U-L)\). The original \(L,U\) are population-weighted means of the smallest or largest tracts reached when accumulating population up to \(n_X\), using the whole boundary tract in the averages.
+\gr 
+\[
+\mathrm{ACO}_G=\frac{U-\sum_{i\in V}x_i a_i/n_X}{U-L}\qquad(U>L).
+\]
+Here \(z_i\) is a hypothetical number of \(X\) residents assigned to location \(i\). Keep location totals \(t_i\) fixed. Compute \(L,U\) as the minimum and maximum of \(\sum_i z_i a_i/n_X\) subject to \(0\le z_i\le t_i,\ \sum_i z_i=n_X\). Fill the smallest or largest locations first, taking only the required occupancy at the final location. Moving mass from a larger to a smaller location with spare capacity can only decrease the mean. Use the original score when \(U>L\).
+\mi One means the smallest attainable mean location size and zero the largest. Equal extrema give no contrast to normalize. Both the observed mean and its benchmarks require the space attribute.
+
+\subsection*{12. Relative concentration \(\mathrm{RCO}\) (eq.~12)}
+\md For each group, average the land area of its members' home tracts. Write \(\bar a_X=\sum_i (x_i/n_X)a_i\) and \(\bar a_Y=\sum_i (y_i/n_Y)a_i\). In the published equation, \(L,U\) are the population-weighted averages of tract areas accumulated from smallest or largest first up to the size of group \(X\), including the whole cutoff tract as in the original eq.~11.
+\[
+ \mathrm{RCO}=\frac{\bar a_X/\bar a_Y-1}{L/U-1}.
+\]
+\textbf{Geographic application.} Use eq.~12 directly with group counts and land areas for the same regions. If regions are graph vertices, their edges have no effect on this statistic. For \(0<L<U\), positive scores mean that \(X\) residents occupy smaller tracts on average. Equal means give zero. When \(L=U\), the denominator vanishes.
+
+\textbf{Range caveat.} For two equally populated tracts of areas 1 and 3, with all \(X\) in the larger and all \(Y\) in the smaller, the printed score is \((3-1)/(1/3-1)=-3\). Thus its stated lower bound can fail.
+
+\section{Centralization}
+Choose a nonempty reference core \(C_0\) independently of the labels, such as designated institutions or the vertices of the highest nonempty \(k\)-core for a structural analysis. Set \(r_i=d(i,C_0)\) and pool tied distances, including unreachable locations. The choice of core determines what central position means.
+
+\subsection*{13. Proportion in central city \(\mathrm{PCC}\) (eq.~13)}
+\md Measures the share of the focal group inside a designated central-city boundary, \(n_{X,\rm central}/n_X\).
+\gr 
+\[
+\mathrm{PCC}_G=\frac{\sum_{i\in C_0}x_i}{n_X}.
+\]
+The numerator counts group \(X\) residents at vertices belonging to the designated core \(C_0\).
+\mi It is the fraction of \(X\) in the chosen core. Its value depends directly on the extent of that region.
+
+\subsection*{14. Absolute centralization \(\mathrm{ACE}\) (eq.~15)}
+\md Measures centrality of the group relative to land area. In increasing distance order, \(F_i,A_i\) are cumulative focal-group and land shares. The index is \(\sum_i(F_{i-1}A_i-F_iA_{i-1})\).
+\gr Use graph distances to the core and compute
+\[
+ \mathrm{ACE}_G=\sum_{i,j} \frac{x_i}{n_X}\frac{a_j}{A}
+ \bigl(\mathbf1\{r_i<r_j\}-\mathbf1\{r_i>r_j\}\bigr).
+\]
+Here \(\mathbf1\{\cdot\}\) equals one if the comparison is true and zero otherwise. The distance \(r_i\) is the shortest distance from location \(i\) to the core. Expanding the cumulative sums yields this comparison when tied levels are pooled. This extension requires a space reference as well as a core.
+\mi It is the probability a random \(X\) person is closer to the core than a random unit of space, minus the reverse probability. Uniform vertex mass is an alternate reference for available vertex slots. With one resident per vertex this reference gives \(n_Y/T\) times RCE.
+
+\subsection*{15. Relative centralization \(\mathrm{RCE}\) (eq.~14)}
+\md Compares the groups' proximity to the center via \(\sum_i(F_{i-1}G_i-F_iG_{i-1})\), where \(F_i,G_i\) are cumulative shares of all \(X,Y\) residents respectively in increasing distance order.
+\gr 
+\[
+\mathrm{RCE}_G=\frac{1}{n_X n_Y}\sum_{i,j\in V}x_i y_j\bigl(\mathbf1\{r_i<r_j\}-\mathbf1\{r_i>r_j\}\bigr).
+\]
+The factor \(x_i y_j/(n_X n_Y)\) is the chance of drawing the \(X\) resident at location \(i\) and the \(Y\) resident at \(j\). Each indicator compares their distances to the core. The same cumulative-sum identity applies.
+\mi It is the probability that an \(X\) draw is closer to the core than a \(Y\) draw, minus the reverse probability. Different distance distributions can give a zero score when the comparisons balance.
+
+\section{Clustering}
+In the residential equations \(c_{ij}\) is the proximity between tracts \(i\) and \(j\). Massey and Denton use an exponential decrease with distance and estimate within-tract distances from area. On the person graph, write \(k_{uv}=\exp[-d_G(u,v)/\ell]\), where \(d_G\) is the shortest-path distance and \(\ell>0\) sets the distance scale. Across disconnected components \(k_{uv}=0\), and \(k_{uu}=1\). For any sets of people \(A,B\), \(S_{AB}=\sum_{u\in A}\sum_{v\in B}k_{uv}\) is their total ordered-pair proximity. \(V\) is the set of all people. Within-group means include draws of the same person twice, which matters most for small groups.
+
+\subsection*{16. Absolute clustering \(\mathrm{ACL}\) (eq.~16)}
+\md Compares nearby focal-group mass to all nearby population after subtracting a uniform-location baseline. With \(n\) locations and \(B_0=(n_X/n^2)\sum_{i,j}c_{ij}\),
+\[
+ \mathrm{ACL}=\frac{\sum_{i,j}(x_i/n_X)c_{ij}x_j-B_0}
+                    {\sum_{i,j}(x_i/n_X)c_{ij}t_j-B_0}.
+\]
+\gr 
+\[
+\mathrm{ACL}_G=\frac{S_{XX}/n_X-B_G}{S_{XV}/n_X-B_G},\qquad B_G=\frac{n_X}{T^2}S_{VV}.
+\]
+\(S_{XX}/n_X\) is nearby \(X\) weight per focal person, \(S_{XV}/n_X\) is nearby weight from everyone per focal person, and \(B_G\) is their common baseline. The baseline is expected nearby \(X\) mass for a uniform origin with \(X\) mass uniformly distributed over locations. Report the score when the denominator is positive.
+\mi It measures adjusted nearby group mass relative to adjusted total nearby population, viewed from a typical focal resident. Negative values indicate below-baseline nearby group mass. Small denominators make the ratio unstable.
+
+\subsection*{17. Spatial proximity \(\mathrm{SP}\) (eqs.~17--19)}
+\md Let \(\mu_{XX},\mu_{YY},\mu_{\mathrm{all}}\) be the mean tract proximity for two independently drawn \(X\) residents, two \(Y\) residents, or two residents of any group. For example, \(\mu_{XX}=\sum_{i,j}(x_i/n_X)(x_j/n_X)c_{ij}\). The index is
+\[
+ \mathrm{SP}=\frac{n_X \mu_{XX}+n_Y \mu_{YY}}{T\mu_{\mathrm{all}}}.
+\]
+\gr 
+\[
+\mathrm{SP}_G=\frac{S_{XX}/n_X+S_{YY}/n_Y}{S_{VV}/T}.
+\]
+The within-group means on the graph are \(S_{XX}/n_X^2\) and \(S_{YY}/n_Y^2\). Average these with weights \(n_X/T,n_Y/T\), then divide by overall mean proximity \(S_{VV}/T^2\). Shorter paths give greater proximity.
+\mi A score above one means the mean of the two within-group proximities exceeds cross-group proximity. Either group's proximity may individually fall below the cross-group average.
+
+\subsection*{18. Relative clustering \(\mathrm{RCL}\) (eq.~20)}
+\md Compares within-group proximities via \(\mu_{XX}/\mu_{YY}-1\), where each mean uses two independent residents of the indicated group.
+\gr 
+\[
+\mathrm{RCL}_G=\frac{S_{XX}/n_X^2}{S_{YY}/n_Y^2}-1.
+\]
+Dividing each group’s total proximity \(S_{XX}\) or \(S_{YY}\) by its number of ordered pairs gives its within-group mean. The denominator mean must be positive. This preserves the two pair-sampling experiments.
+\mi Positive values mean \(X\) has higher average within-group proximity. The diagonal can contribute substantially for small groups.
+
+\subsection*{19. Distance-decay interaction \(\mathrm{DP}_{XY}^*\) (eq.~21)}
+\md Measures exposure to \(Y\) across tracts using population- and proximity-weighted destinations:
+\[
+ Q_{ij}=\frac{c_{ij}t_j}{\sum_k c_{ik}t_k},\qquad
+ \mathrm{DP}_{XY}^*=\sum_{i,j} (x_i/n_X)Q_{ij}\frac{y_j}{t_j}.
+\]
+\gr 
+\[
+\mathrm{DP}_{XY,G}^*=\frac1{n_X}\sum_{u\in X}\frac{\sum_{v\in Y}e^{-d_G(u,v)/\ell}}{\sum_{v\in V}e^{-d_G(u,v)/\ell}}.
+\]
+In the residential formula \(Q_{ij}\) is the probability of selecting destination tract \(j\) from origin tract \(i\). Use the graph kernel in \(Q\), omitting empty destinations. Each person contributes a weight proportional to \(e^{-d/\ell}\) at distance \(d\), so a shell's total weight depends on its population as in the original.
+\mi It is the probability a distance-weighted destination person is in \(Y\) when the origin is drawn uniformly from \(X\). Destinations stay in the origin component.
+
+\subsection*{20. Distance-decay isolation \(\mathrm{DP}_{XX}^*\) (eq.~22)}
+\md Measures distance-weighted own-group exposure, \(\sum_{i,j} (x_i/n_X)Q_{ij}(x_j/t_j)\).
+\gr 
+\[
+\mathrm{DP}_{XX,G}^*=\frac1{n_X}\sum_{u\in X}\frac{\sum_{v\in X}e^{-d_G(u,v)/\ell}}{\sum_{v\in V}e^{-d_G(u,v)/\ell}}.
+\]
+Here \(u\) is the focal person, \(v\) is a possible destination and \(\ell\) is the distance scale. The numerator sums proximity to \(X\) destinations, and the denominator sums proximity to everyone. In the residential expression \(Q_{ij}\) is the destination probability from entry 19. Both calculations target \(X\). Each row at an occupied origin sums to one, so this is the complement of distance-decay interaction for two groups.
+\mi It is the chance a distance-weighted destination shares the focal person's group. The diagonal includes the origin. Excluding it requires a rule for singleton components.
+
+\section*{Distance-based dissimilarity discussed on p.~296}
+Massey and Denton describe two further variants by Jakubs and Morgan outside the 20 evaluated measures. Their shared principle is to divide minimum travel to proportional representation by the worst-case minimum travel. On a connected graph of locations, let \(z_i\) be the starting amount of \(X\) mass at location \(i\), let \(\pi_{ij}\) be the amount moved from \(i\) to \(j\), and set \(p_{\mathrm{all}}=n_X/T\). Define \(M(z)\) as the minimum of \(\sum_{i,j}d(i,j)\pi_{ij}\) over nonnegative transport plans with row totals \(z_i\) and column totals \(p_{\mathrm{all}}t_j\). A graph score is \(M(x)/\max_z M(z)\), maximizing over \(0\le z_i\le t_i,\ \sum_i z_i=n_X\), for a positive denominator. It measures the cost of equalizing placement relative to the worst feasible allocation. The formulation follows the common principle described in the paper. Equivalence to each published variant requires reviewing its specific constraints. On disconnected graphs, finite transport requires component balance or a specified finite cost between components.
+
+\section*{Source}
+Massey, Douglas S., and Nancy A. Denton. 1988. \emph{The Dimensions of Residential Segregation}. Social Forces 67(2), 281--315. \href{https://doi.org/10.1093/sf/67.2.281}{doi:10.1093/sf/67.2.281}. Equation numbers refer to this paper. The team drafts informed the context, exposure, core, and graph-distance examples.
+\end{document}
